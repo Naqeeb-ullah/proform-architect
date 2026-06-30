@@ -1,0 +1,1017 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ProForm Architect | Unified SPA</title>
+    <!-- Google Fonts: Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#dae2fd",
+              "on-secondary": "#ffffff",
+              error: "#ba1a1a",
+              "on-tertiary-container": "#e2e4e6",
+              "on-primary": "#ffffff",
+              "on-primary-fixed": "#001452",
+              "on-surface": "#131b2e",
+              "surface-container-low": "#f2f3ff",
+              "surface-container-high": "#e2e7ff",
+              "on-error-container": "#93000a",
+              "inverse-on-surface": "#eef0ff",
+              "secondary-fixed-dim": "#b7c8e1",
+              "secondary-container": "#d0e1fb",
+              "on-secondary-fixed-variant": "#38485d",
+              "on-primary-container": "#dfe3ff",
+              "surface-container": "#eaedff",
+              "inverse-surface": "#283044",
+              background: "#faf8ff",
+              surface: "#faf8ff",
+              "on-secondary-container": "#54647a",
+              "on-tertiary-fixed-variant": "#444749",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#d3e4fe",
+              "surface-bright": "#faf8ff",
+              "on-secondary-fixed": "#0b1c30",
+              "primary-container": "#0052ff",
+              tertiary: "#4b4e50",
+              "surface-dim": "#d2d9f4",
+              "primary-fixed-dim": "#b7c4ff",
+              primary: "#003ec7",
+              outline: "#737688",
+              "on-primary-fixed-variant": "#0038b6",
+              "inverse-primary": "#b7c4ff",
+              "on-tertiary-fixed": "#191c1e",
+              "tertiary-container": "#636668",
+              "surface-variant": "#dae2fd",
+              "tertiary-fixed-dim": "#c4c7c9",
+              "error-container": "#ffdad6",
+              "outline-variant": "#c3c5d9",
+              "surface-tint": "#004ced",
+              "on-surface-variant": "#434656",
+              "on-error": "#ffffff",
+              "on-background": "#131b2e",
+              "primary-fixed": "#dde1ff",
+              "tertiary-fixed": "#e0e3e5",
+              secondary: "#505f76",
+              "on-tertiary": "#ffffff",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              gutter: "24px",
+              unit: "8px",
+              "margin-mobile": "16px",
+              "form-card-width": "640px",
+              "container-max-width": "1200px",
+              "margin-desktop": "40px",
+            },
+            fontFamily: {
+              "display-lg": ["Inter"],
+              "headline-lg-mobile": ["Inter"],
+              "body-lg": ["Inter"],
+              "label-md": ["Inter"],
+              "label-sm": ["Inter"],
+              "body-md": ["Inter"],
+              "headline-md": ["Inter"],
+              "headline-lg": ["Inter"],
+            },
+            fontSize: {
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "label-md": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.01em",
+                  fontWeight: "500",
+                },
+              ],
+              "label-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "headline-lg": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .dark .glass-card {
+        background: rgba(19, 27, 46, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .view-content {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.4s ease-in-out;
+      }
+      .view-content.active {
+        display: block;
+        opacity: 1;
+      }
+      .step-content {
+        display: none;
+        animation: slideUp 0.3s ease-out forwards;
+      }
+      .step-content.active {
+        display: block;
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .ai-pulse {
+        animation: soft-pulse 3s infinite;
+      }
+      @keyframes soft-pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(0, 82, 255, 0.4);
+        }
+        70% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 10px rgba(0, 82, 255, 0);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(0, 82, 255, 0);
+        }
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #0052ff;
+        border-radius: 10px;
+      }
+      .chat-widget-transition {
+        transition:
+          transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.2s ease;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface-bright dark:bg-on-surface text-on-surface dark:text-surface-bright font-body-md min-h-screen flex flex-col overflow-x-hidden transition-colors duration-300"
+  >
+    <!-- Auth Overlay (Initially Visible) -->
+    <div
+      class="fixed inset-0 z-[200] flex items-center justify-center bg-on-background/80 backdrop-blur-md transition-all duration-500"
+      id="auth-overlay"
+    >
+      <div
+        class="glass-card p-10 rounded-[2.5rem] shadow-2xl w-full max-w-md text-center"
+      >
+        <div
+          class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center mx-auto mb-6 text-on-primary-container shadow-lg"
+        >
+          <span class="material-symbols-outlined text-3xl">architecture</span>
+        </div>
+        <h1 class="font-headline-lg text-headline-lg mb-2">
+          ProForm Architect
+        </h1>
+        <p class="text-secondary dark:text-outline mb-8">
+          Sign in to access your dashboard
+        </p>
+        <div class="space-y-4">
+          <input
+            class="w-full px-4 py-3 rounded-xl border border-outline-variant/30 bg-white/50 focus:border-primary focus:ring-0"
+            id="auth-email"
+            placeholder="Email Address"
+            type="email"
+          />
+          <input
+            class="w-full px-4 py-3 rounded-xl border border-outline-variant/30 bg-white/50 focus:border-primary focus:ring-0"
+            placeholder="Password"
+            type="password"
+          />
+          <button
+            class="w-full py-4 bg-primary text-white font-bold rounded-xl shadow-lg hover:shadow-primary/30 transition-all"
+            onclick="handleLogin()"
+          >
+            Sign In
+          </button>
+          <p class="text-sm text-secondary">
+            Don't have an account?
+            <a class="text-primary font-bold" href="#">Sign up</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- Unified App Structure (Hidden until Auth) -->
+    <div class="hidden flex flex-col min-h-screen" id="app-container">
+      <!-- Top Navigation Bar -->
+      <nav
+        class="sticky top-0 z-[100] flex justify-between items-center px-4 md:px-margin-desktop h-16 w-full bg-white/80 dark:bg-on-surface/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-sm"
+      >
+        <div class="flex items-center gap-4">
+          <button class="lg:hidden p-2 text-secondary" id="mobile-menu-toggle">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <div
+            class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-2"
+          >
+            <span class="material-symbols-outlined hidden md:block"
+              >architecture</span
+            >
+            ProForm Architect
+          </div>
+        </div>
+        <div class="hidden md:flex gap-gutter items-center">
+          <button
+            class="nav-link font-label-md text-label-md text-primary border-b-2 border-primary pb-1"
+            data-view="dashboard"
+            onclick="switchView('dashboard')"
+          >
+            Dashboard
+          </button>
+          <button
+            class="nav-link font-label-md text-label-md text-secondary hover:text-primary transition-colors"
+            data-view="history"
+            onclick="switchView('history')"
+          >
+            History
+          </button>
+          <button
+            class="nav-link font-label-md text-label-md text-secondary hover:text-primary transition-colors"
+            data-view="settings"
+            onclick="switchView('settings')"
+          >
+            Settings
+          </button>
+        </div>
+        <div class="flex gap-4 items-center">
+          <button
+            class="p-2 rounded-lg hover:bg-primary/5 transition-all"
+            onclick="toggleTheme()"
+          >
+            <span
+              class="material-symbols-outlined text-secondary"
+              id="theme-icon"
+              >light_mode</span
+            >
+          </button>
+          <span
+            class="material-symbols-outlined text-secondary cursor-pointer hover:bg-primary/5 p-2 rounded-lg transition-all"
+            >notifications</span
+          >
+          <div class="relative group">
+            <div
+              class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary text-xs font-bold cursor-pointer"
+            >
+              JD
+            </div>
+            <div
+              class="absolute right-0 mt-2 w-48 bg-surface-container-lowest dark:bg-inverse-surface rounded-xl shadow-xl border border-outline-variant/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"
+            >
+              <div class="p-4 border-b border-outline-variant/10">
+                <p class="font-bold text-sm">John Doe</p>
+                <p class="text-xs text-secondary">john@architect.com</p>
+              </div>
+              <button
+                class="w-full flex items-center gap-2 p-3 text-error hover:bg-error/5 transition-all text-sm"
+                onclick="handleLogout()"
+              >
+                <span class="material-symbols-outlined text-sm">logout</span>
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div class="flex flex-1">
+        <!-- Sidebar Shell (Shared between Dashboard and Form) -->
+        <aside
+          class="hidden lg:flex flex-col p-4 gap-6 h-[calc(100vh-64px)] w-64 bg-surface-container-lowest/40 dark:bg-on-surface/40 backdrop-blur-md border-r border-outline-variant/10 sticky top-16 z-50 transition-all duration-300"
+          id="sidebar"
+        >
+          <div class="space-y-6" id="sidebar-context-dashboard">
+            <div class="p-4 bg-primary/5 rounded-2xl">
+              <div class="flex items-center gap-3 mb-2">
+                <div
+                  class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm"
+                >
+                  <span class="material-symbols-outlined">analytics</span>
+                </div>
+                <div>
+                  <h3
+                    class="font-label-md text-label-md font-bold text-on-surface dark:text-white"
+                  >
+                    Overview
+                  </h3>
+                  <p class="text-xs text-secondary">Active Project</p>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <button
+                class="w-full flex items-center gap-3 px-4 py-3 bg-primary text-white rounded-xl font-bold shadow-lg"
+                onclick="switchView('dashboard')"
+              >
+                <span class="material-symbols-outlined">grid_view</span>
+                Dashboard
+              </button>
+            </div>
+          </div>
+          <div class="hidden space-y-6" id="sidebar-context-form">
+            <div class="px-4">
+              <h3
+                class="font-label-md text-label-md text-primary font-bold"
+                id="sidebar-step-title"
+              >
+                Step 1 of 4
+              </h3>
+              <p class="text-secondary font-label-sm" id="sidebar-step-subtext">
+                Personal Information
+              </p>
+            </div>
+            <div class="flex flex-col gap-2" id="sidebar-nav">
+              <button
+                class="nav-step-item flex items-center gap-3 p-3 bg-primary-container text-on-primary-container rounded-xl font-bold shadow-md transition-all"
+                data-step="1"
+              >
+                <span class="material-symbols-outlined">person</span> Personal
+              </button>
+              <button
+                class="nav-step-item flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high/50 rounded-xl transition-all"
+                data-step="2"
+              >
+                <span class="material-symbols-outlined">contact_mail</span>
+                Contact
+              </button>
+              <button
+                class="nav-step-item flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high/50 rounded-xl transition-all"
+                data-step="3"
+              >
+                <span class="material-symbols-outlined">lock</span> Account
+              </button>
+              <button
+                class="nav-step-item flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high/50 rounded-xl transition-all"
+                data-step="4"
+              >
+                <span class="material-symbols-outlined">visibility</span> Review
+              </button>
+            </div>
+          </div>
+          <div class="mt-auto px-2 space-y-2">
+            <button
+              class="w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high/50 rounded-xl transition-all"
+            >
+              <span class="material-symbols-outlined">help_outline</span> Help
+              Center
+            </button>
+          </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main
+          class="flex-1 min-h-0 bg-surface-bright dark:bg-on-surface overflow-y-auto custom-scrollbar"
+        >
+          <!-- Dashboard View -->
+          <section
+            class="view-content active p-4 md:p-margin-desktop max-w-container-max-width mx-auto"
+            id="view-dashboard"
+          >
+            <div
+              class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10"
+            >
+              <div>
+                <h1
+                  class="font-headline-lg text-headline-lg text-on-surface dark:text-white"
+                >
+                  Architectural Dashboard
+                </h1>
+                <p
+                  class="font-body-md text-body-md text-secondary"
+                  id="welcome-msg"
+                >
+                  Welcome back. You have 3 forms requiring attention.
+                </p>
+              </div>
+              <button
+                class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-all"
+                onclick="startNewForm()"
+              >
+                <span class="material-symbols-outlined">add_circle</span> Start
+                New Form
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-10">
+              <div class="glass-card p-6 rounded-3xl group">
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary"
+                  >
+                    <span class="material-symbols-outlined">description</span>
+                  </div>
+                  <span
+                    class="text-xs font-bold text-primary bg-primary/5 px-2 py-1 rounded-lg"
+                    >+12%</span
+                  >
+                </div>
+                <div class="font-label-sm text-secondary mb-1">TOTAL FORMS</div>
+                <div
+                  class="font-display-lg text-4xl font-bold text-on-surface dark:text-white"
+                >
+                  1,248
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-3xl">
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-green-100 dark:bg-green-900/20 flex items-center justify-center text-green-600"
+                  >
+                    <span class="material-symbols-outlined">check_circle</span>
+                  </div>
+                  <span
+                    class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-lg"
+                    >94%</span
+                  >
+                </div>
+                <div class="font-label-sm text-secondary mb-1">COMPLETED</div>
+                <div
+                  class="font-display-lg text-4xl font-bold text-on-surface dark:text-white"
+                >
+                  1,172
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-3xl">
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600"
+                  >
+                    <span class="material-symbols-outlined"
+                      >pending_actions</span
+                    >
+                  </div>
+                  <span
+                    class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded-lg"
+                    >Pending</span
+                  >
+                </div>
+                <div class="font-label-sm text-secondary mb-1">IN PROGRESS</div>
+                <div
+                  class="font-display-lg text-4xl font-bold text-on-surface dark:text-white"
+                >
+                  76
+                </div>
+              </div>
+            </div>
+            <div
+              class="glass-card rounded-3xl overflow-hidden shadow-xl border-outline-variant/10"
+            >
+              <div
+                class="px-6 py-5 border-b border-outline-variant/10 flex justify-between items-center bg-white/30"
+              >
+                <h2 class="font-headline-md text-on-surface dark:text-white">
+                  Recent Submissions
+                </h2>
+                <div class="flex gap-2">
+                  <button
+                    class="p-2 text-secondary hover:bg-primary/5 rounded-lg transition-colors"
+                  >
+                    <span class="material-symbols-outlined">search</span>
+                  </button>
+                  <button
+                    class="p-2 text-secondary hover:bg-primary/5 rounded-lg transition-colors"
+                  >
+                    <span class="material-symbols-outlined">filter_list</span>
+                  </button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                  <thead
+                    class="bg-surface-container-low/50 dark:bg-on-surface/30"
+                  >
+                    <tr>
+                      <th
+                        class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider"
+                      >
+                        Form Name
+                      </th>
+                      <th
+                        class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider"
+                      >
+                        Client
+                      </th>
+                      <th
+                        class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider"
+                      >
+                        Date
+                      </th>
+                      <th
+                        class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider"
+                      >
+                        Status
+                      </th>
+                      <th
+                        class="px-6 py-4 text-xs font-bold text-secondary uppercase tracking-wider text-right"
+                      >
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant/10">
+                    <tr class="hover:bg-primary/5 transition-colors">
+                      <td
+                        class="px-6 py-4 font-bold text-on-surface dark:text-white"
+                      >
+                        Compliance Review v4
+                      </td>
+                      <td class="px-6 py-4 text-secondary">Nebula Dynamics</td>
+                      <td class="px-6 py-4 text-secondary text-sm">
+                        Oct 24, 2024
+                      </td>
+                      <td class="px-6 py-4">
+                        <span
+                          class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
+                          >Completed</span
+                        >
+                      </td>
+                      <td class="px-6 py-4 text-right space-x-2">
+                        <button
+                          class="text-primary hover:scale-110 transition-transform"
+                        >
+                          <span class="material-symbols-outlined"
+                            >visibility</span
+                          >
+                        </button>
+                        <button
+                          class="text-secondary hover:scale-110 transition-transform"
+                        >
+                          <span class="material-symbols-outlined"
+                            >picture_as_pdf</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <!-- Form View -->
+          <section class="view-content p-4 md:p-margin-desktop" id="view-form">
+            <div class="max-w-[640px] mx-auto">
+              <div class="glass-card rounded-[2rem] shadow-2xl overflow-hidden">
+                <!-- Form Progress -->
+                <div class="p-8 pb-4">
+                  <div class="flex justify-between items-center mb-4">
+                    <h2
+                      class="font-headline-md text-on-surface dark:text-white"
+                      id="current-step-label"
+                    >
+                      Personal Information
+                    </h2>
+                    <span
+                      class="font-label-md text-primary font-bold bg-primary/10 px-3 py-1 rounded-full"
+                      id="progress-percent"
+                      >25%</span
+                    >
+                  </div>
+                  <div
+                    class="w-full h-1.5 bg-outline-variant/20 rounded-full overflow-hidden"
+                  >
+                    <div
+                      class="h-full bg-primary transition-all duration-700 ease-out"
+                      id="progress-bar"
+                      style="width: 25%"
+                    ></div>
+                  </div>
+                </div>
+                <form class="p-8 space-y-6" id="multiStepForm">
+                  <!-- Step 1 -->
+                  <div class="step-content active" id="step-1">
+                    <div class="space-y-4">
+                      <div>
+                        <label
+                          class="block text-sm font-bold text-secondary mb-2"
+                          >Full Name</label
+                        >
+                        <input
+                          class="w-full px-4 py-3 rounded-xl border border-outline-variant/30 bg-white/50 focus:border-primary focus:ring-0"
+                          name="fullName"
+                          placeholder="Johnathan Doe"
+                          type="text"
+                        />
+                      </div>
+                      <div class="grid grid-cols-2 gap-4">
+                        <div>
+                          <label
+                            class="block text-sm font-bold text-secondary mb-2"
+                            >Age</label
+                          >
+                          <input
+                            class="w-full px-4 py-3 rounded-xl border border-outline-variant/30 bg-white/50 focus:border-primary focus:ring-0"
+                            name="age"
+                            type="number"
+                          />
+                        </div>
+                        <div>
+                          <label
+                            class="block text-sm font-bold text-secondary mb-2"
+                            >Gender</label
+                          >
+                          <select
+                            class="w-full px-4 py-3 rounded-xl border border-outline-variant/30 bg-white/50 focus:border-primary focus:ring-0"
+                            name="gender"
+                          >
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Step 2-4 Placeholder Contents -->
+                  <div class="step-content" id="step-2">
+                    <p class="text-secondary">Contact Information Fields...</p>
+                  </div>
+                  <div class="step-content" id="step-3">
+                    <p class="text-secondary">Account Security Setup...</p>
+                  </div>
+                  <div class="step-content" id="step-4">
+                    <h3 class="font-bold mb-4">Summary Review</h3>
+                    <div class="space-y-2 mb-6" id="summary-list"></div>
+                    <label
+                      class="flex items-start gap-3 cursor-pointer p-4 bg-primary/5 rounded-xl"
+                    >
+                      <input
+                        class="mt-1 rounded text-primary"
+                        type="checkbox"
+                      />
+                      <span class="text-sm text-secondary"
+                        >I agree to the terms of service.</span
+                      >
+                    </label>
+                  </div>
+                  <div
+                    class="flex items-center justify-between pt-6 border-t border-outline-variant/10"
+                  >
+                    <button
+                      class="text-secondary hover:text-error flex items-center gap-1 text-sm font-bold"
+                      onclick="resetForm()"
+                      type="button"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >refresh</span
+                      >
+                      Reset
+                    </button>
+                    <div class="flex gap-4">
+                      <button
+                        class="hidden px-6 py-3 text-secondary font-bold"
+                        id="prev-btn"
+                        onclick="changeStep(-1)"
+                        type="button"
+                      >
+                        Back
+                      </button>
+                      <button
+                        class="px-8 py-3 bg-primary text-white font-bold rounded-xl shadow-lg"
+                        id="next-btn"
+                        onclick="changeStep(1)"
+                        type="button"
+                      >
+                        Next Step
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <!-- AI Assistant Floating Widget -->
+      <div class="fixed bottom-6 right-6 z-[120] flex flex-col items-end gap-4">
+        <div
+          class="chat-widget-transition scale-90 opacity-0 pointer-events-none w-80 h-[400px] glass-card rounded-2xl shadow-2xl overflow-hidden flex flex-col origin-bottom-right"
+          id="ai-chat-window"
+        >
+          <div
+            class="bg-primary p-4 text-white flex justify-between items-center"
+          >
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm">smart_toy</span>
+              <span class="font-bold text-sm">AI Form Assistant</span>
+            </div>
+            <button
+              class="material-symbols-outlined text-sm"
+              onclick="toggleAI()"
+            >
+              close
+            </button>
+          </div>
+          <div
+            class="flex-grow p-4 overflow-y-auto space-y-3 custom-scrollbar text-sm"
+            id="chat-messages"
+          >
+            <div
+              class="bg-primary/10 p-3 rounded-xl rounded-tl-none text-on-surface"
+            >
+              Hello! I can help you fill out forms or find information. What's
+              on your mind?
+            </div>
+          </div>
+          <div class="p-4 border-t border-outline-variant/10 bg-white/50">
+            <div class="relative">
+              <input
+                class="w-full pl-4 pr-10 py-2 rounded-full border-outline-variant/30 focus:ring-primary focus:border-primary text-sm bg-white"
+                id="ai-input"
+                placeholder="Type a message..."
+                type="text"
+              />
+              <button
+                class="absolute right-2 top-1/2 -translate-y-1/2 text-primary"
+              >
+                <span class="material-symbols-outlined">send</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <button
+          class="ai-pulse w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all active:scale-95"
+          onclick="toggleAI()"
+        >
+          <span class="material-symbols-outlined text-2xl">auto_fix_high</span>
+        </button>
+      </div>
+      <!-- Footer -->
+      <footer
+        class="py-4 border-t border-outline-variant/10 bg-white/30 backdrop-blur-sm px-margin-desktop"
+      >
+        <div
+          class="flex justify-between items-center text-xs text-secondary max-w-container-max-width mx-auto"
+        >
+          <span>© 2024 ProForm Architect</span>
+          <div class="flex gap-4">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Security</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- Success Overlay -->
+    <div
+      class="fixed inset-0 z-[300] hidden flex items-center justify-center bg-on-background/90 backdrop-blur-md"
+      id="success-overlay"
+    >
+      <div class="glass-card p-12 rounded-[2.5rem] text-center max-w-sm">
+        <div
+          class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6"
+        >
+          <span class="material-symbols-outlined text-5xl">check_circle</span>
+        </div>
+        <h2 class="font-headline-md mb-2">Success!</h2>
+        <p class="text-secondary mb-8">Form submitted and archived.</p>
+        <button
+          class="w-full py-4 bg-primary text-white font-bold rounded-xl"
+          onclick="closeSuccess()"
+        >
+          Back to Dashboard
+        </button>
+      </div>
+    </div>
+    <script>
+      // State Management
+      let state = {
+        isLoggedIn: false,
+        currentView: "dashboard",
+        currentStep: 1,
+        theme: "light",
+        isAIChatOpen: false,
+      };
+
+      // Auth Logic
+      function handleLogin() {
+        const email = document.getElementById("auth-email").value;
+        if (email) {
+          document.getElementById("auth-overlay").style.opacity = "0";
+          setTimeout(() => {
+            document.getElementById("auth-overlay").classList.add("hidden");
+            document.getElementById("app-container").classList.remove("hidden");
+            state.isLoggedIn = true;
+            if (email.includes("Sarah"))
+              document.getElementById("welcome-msg").innerText =
+                "Welcome back, Sarah. You have 3 forms requiring attention.";
+          }, 500);
+        }
+      }
+
+      function handleLogout() {
+        location.reload();
+      }
+
+      // Navigation & View Switching
+      function switchView(view) {
+        state.currentView = view;
+
+        // Update nav links
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          if (link.getAttribute("data-view") === view) {
+            link.classList.add("text-primary", "border-b-2", "border-primary");
+            link.classList.remove("text-secondary");
+          } else {
+            link.classList.remove(
+              "text-primary",
+              "border-b-2",
+              "border-primary",
+            );
+            link.classList.add("text-secondary");
+          }
+        });
+
+        // Update sections
+        document
+          .querySelectorAll(".view-content")
+          .forEach((content) => content.classList.remove("active"));
+        const targetView = document.getElementById(`view-${view}`);
+        if (targetView) targetView.classList.add("active");
+
+        // Contextual Sidebar
+        const dashboardSidebar = document.getElementById(
+          "sidebar-context-dashboard",
+        );
+        const formSidebar = document.getElementById("sidebar-context-form");
+
+        if (view === "form") {
+          dashboardSidebar.classList.add("hidden");
+          formSidebar.classList.remove("hidden");
+        } else {
+          dashboardSidebar.classList.remove("hidden");
+          formSidebar.classList.add("hidden");
+        }
+      }
+
+      function startNewForm() {
+        switchView("form");
+        state.currentStep = 1;
+        updateFormUI();
+      }
+
+      // Multi-step Form Logic
+      function changeStep(delta) {
+        const newStep = state.currentStep + delta;
+        if (newStep >= 1 && newStep <= 4) {
+          state.currentStep = newStep;
+          updateFormUI();
+        } else if (newStep > 4) {
+          document.getElementById("success-overlay").classList.remove("hidden");
+        }
+      }
+
+      function updateFormUI() {
+        document.querySelectorAll(".step-content").forEach((step, idx) => {
+          step.classList.toggle("active", idx + 1 === state.currentStep);
+        });
+
+        const progress = (state.currentStep / 4) * 100;
+        document.getElementById("progress-bar").style.width = `${progress}%`;
+        document.getElementById("progress-percent").innerText = `${progress}%`;
+
+        const labels = [
+          "Personal Information",
+          "Contact Details",
+          "Account Setup",
+          "Review Application",
+        ];
+        document.getElementById("current-step-label").innerText =
+          labels[state.currentStep - 1];
+        document.getElementById("sidebar-step-title").innerText =
+          `Step ${state.currentStep} of 4`;
+        document.getElementById("sidebar-step-subtext").innerText =
+          labels[state.currentStep - 1];
+
+        document
+          .getElementById("prev-btn")
+          .classList.toggle("hidden", state.currentStep === 1);
+        document.getElementById("next-btn").innerText =
+          state.currentStep === 4 ? "Submit Application" : "Next Step";
+
+        // Update Sidebar Nav
+        document.querySelectorAll(".nav-step-item").forEach((item, idx) => {
+          const stepNum = idx + 1;
+          if (stepNum === state.currentStep) {
+            item.className =
+              "nav-step-item flex items-center gap-3 p-3 bg-primary-container text-on-primary-container rounded-xl font-bold shadow-md";
+          } else if (stepNum < state.currentStep) {
+            item.className =
+              "nav-step-item flex items-center gap-3 p-3 text-primary bg-primary/5 rounded-xl font-medium";
+          } else {
+            item.className =
+              "nav-step-item flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high/50 rounded-xl";
+          }
+        });
+      }
+
+      function resetForm() {
+        if (confirm("Clear all progress?")) {
+          document.getElementById("multiStepForm").reset();
+          state.currentStep = 1;
+          updateFormUI();
+        }
+      }
+
+      function closeSuccess() {
+        document.getElementById("success-overlay").classList.add("hidden");
+        switchView("dashboard");
+      }
+
+      // AI Chat Widget
+      function toggleAI() {
+        state.isAIChatOpen = !state.isAIChatOpen;
+        const window = document.getElementById("ai-chat-window");
+        if (state.isAIChatOpen) {
+          window.classList.remove(
+            "scale-90",
+            "opacity-0",
+            "pointer-events-none",
+          );
+        } else {
+          window.classList.add("scale-90", "opacity-0", "pointer-events-none");
+        }
+      }
+
+      // Theme Toggle
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle("dark");
+        document.getElementById("theme-icon").innerText = isDark
+          ? "dark_mode"
+          : "light_mode";
+      }
+
+      // Mobile Menu
+      document.getElementById("mobile-menu-toggle").onclick = () => {
+        const sidebar = document.getElementById("sidebar");
+        sidebar.classList.toggle("hidden");
+        sidebar.classList.toggle("fixed");
+        sidebar.classList.toggle("left-0");
+        sidebar.classList.toggle("top-16");
+        sidebar.classList.toggle("w-full");
+      };
+    </script>
+  </body>
+</html>
